@@ -251,6 +251,134 @@ func (x *AbuseReportCreate) GoString() string {
 	return b.String()
 }
 
+type PersonalAccessTokenCreate struct {
+	// human-readable description of this token. Optional, max 255 bytes.
+	Description string `json:"description,omitzero"`
+	// optional expiration time for this token. If unset the token does not expire.
+	ExpiresAt *string `json:"expires_at,omitzero"`
+	// scopes this token can use, for example ["endpoints:read"]. Each must be a scope
+	// you can grant.
+	Scopes []string `json:"scopes,omitzero"`
+	// optional rules that limit what this token can reach. bind: rules limit the
+	// endpoints its agent can start. traffic_policy:deny stops its agent from setting
+	// a traffic policy. The acl doesn't limit the API calls the token's scopes allow.
+	ACL []string `json:"acl,omitzero"`
+}
+
+func (x *PersonalAccessTokenCreate) String() string {
+	return x.GoString()
+}
+
+func (x *PersonalAccessTokenCreate) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "PersonalAccessTokenCreate {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
+	fmt.Fprintf(tw, "\tExpiresAt\t%v\n", x.ExpiresAt)
+	fmt.Fprintf(tw, "\tScopes\t%v\n", x.Scopes)
+	fmt.Fprintf(tw, "\tACL\t%v\n", x.ACL)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type PersonalAccessToken struct {
+	// unique identifier of the access token
+	ID string `json:"id,omitzero"`
+	// URI of this access token API resource
+	URI string `json:"uri,omitzero"`
+	// human-readable description of this token
+	Description *string `json:"description,omitzero"`
+	// opaque bearer token secret. Only present in the Create response.
+	Token *string `json:"token,omitzero"`
+	// timestamp when the token was created, RFC 3339 format
+	CreatedAt string `json:"created_at,omitzero"`
+	// optional expiration time, RFC 3339 format. Omitted if the token does not expire.
+	ExpiresAt *string `json:"expires_at,omitzero"`
+	// optional timestamp when the token was revoked, RFC 3339 format. Omitted if not
+	// revoked.
+	RevokedAt *string `json:"revoked_at,omitzero"`
+	// scopes this token was granted. Effective access is also limited by the owner's
+	// current role.
+	Scopes []string `json:"scopes,omitzero"`
+	// rules that limit what this token can reach. Empty if the token has no acl.
+	ACL []string `json:"acl,omitzero"`
+}
+
+func (x *PersonalAccessToken) String() string {
+	return fmt.Sprintf("PersonalAccessToken{ID: %v}", x.ID)
+
+}
+
+func (x *PersonalAccessToken) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "PersonalAccessToken {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
+	fmt.Fprintf(tw, "\tURI\t%v\n", x.URI)
+	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
+	fmt.Fprintf(tw, "\tToken\t%v\n", x.Token)
+	fmt.Fprintf(tw, "\tCreatedAt\t%v\n", x.CreatedAt)
+	fmt.Fprintf(tw, "\tExpiresAt\t%v\n", x.ExpiresAt)
+	fmt.Fprintf(tw, "\tRevokedAt\t%v\n", x.RevokedAt)
+	fmt.Fprintf(tw, "\tScopes\t%v\n", x.Scopes)
+	fmt.Fprintf(tw, "\tACL\t%v\n", x.ACL)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type PersonalAccessTokenUpdate struct {
+	// unique identifier of the access token to update
+	ID string `json:"id,omitzero"`
+	// human-readable description of this token. Optional, max 255 bytes.
+	Description *string `json:"description,omitzero"`
+	// replaces the token's scopes. Omit to keep them.
+	Scopes []string `json:"scopes,omitzero"`
+}
+
+func (x *PersonalAccessTokenUpdate) String() string {
+	return fmt.Sprintf("PersonalAccessTokenUpdate{ID: %v}", x.ID)
+
+}
+
+func (x *PersonalAccessTokenUpdate) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "PersonalAccessTokenUpdate {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
+	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
+	fmt.Fprintf(tw, "\tScopes\t%v\n", x.Scopes)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type PersonalAccessTokenList struct {
+	// list of access tokens visible to the authenticated account
+	Tokens []PersonalAccessToken `json:"tokens,omitzero"`
+	// URI of the access token API resource list
+	URI string `json:"uri,omitzero"`
+	// URI for the next page of results, or null if there are no more pages.
+	NextPageURI *string `json:"next_page_uri,omitzero"`
+}
+
+func (x *PersonalAccessTokenList) String() string {
+	return x.GoString()
+}
+
+func (x *PersonalAccessTokenList) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "PersonalAccessTokenList {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tTokens\t%v\n", x.Tokens)
+	fmt.Fprintf(tw, "\tURI\t%v\n", x.URI)
+	fmt.Fprintf(tw, "\tNextPageURI\t%v\n", x.NextPageURI)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
 type AgentIngressCreate struct {
 	// human-readable description of the use of this Agent Ingress. optional, max 255
 	// bytes.
@@ -470,325 +598,329 @@ func (x *AgentIngressCertJob) GoString() string {
 	return b.String()
 }
 
-type AIGatewayProviderKeyCreate struct {
-	// unique identifier of the AI Gateway API Key this provider key is attached to
-	AIGatewayAPIKeyID string `json:"ai_gateway_api_key_id,omitzero"`
-	// which AI provider this key is for, e.g. "openai", "anthropic"
-	ProviderID string `json:"provider_id,omitzero"`
-	// plaintext provider key value — write-only input
-	Value string `json:"value,omitzero"`
-	// human-readable description of this provider key
-	Description string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this provider key
+type AgentCreate struct {
+	// human-readable name of this Agent, generated by the server if none is given. max
+	// 255 bytes.
+	Name string `json:"name,omitzero"`
+	// arbitrary user-defined machine-readable data of this Agent. optional, max 4096
+	// bytes.
 	Metadata string `json:"metadata,omitzero"`
+	// ID of the retired Agent that this Agent replaced, if any
+	PreviousAgentID *string `json:"previous_agent_id,omitzero"`
 }
 
-func (x *AIGatewayProviderKeyCreate) String() string {
+func (x *AgentCreate) String() string {
 	return x.GoString()
 }
 
-func (x *AIGatewayProviderKeyCreate) GoString() string {
+func (x *AgentCreate) GoString() string {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayProviderKeyCreate {\n")
+	fmt.Fprintf(&b, "AgentCreate {\n")
 	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tAIGatewayAPIKeyID\t%v\n", x.AIGatewayAPIKeyID)
-	fmt.Fprintf(tw, "\tProviderID\t%v\n", x.ProviderID)
-	fmt.Fprintf(tw, "\tValue\t%v\n", x.Value)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
+	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
 	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
+	fmt.Fprintf(tw, "\tPreviousAgentID\t%v\n", x.PreviousAgentID)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
 }
 
-type AIGatewayProviderKeyUpdate struct {
-	// unique identifier for this provider key
+type AgentDelete struct {
+	// unique identifier for this Agent
 	ID string `json:"id,omitzero"`
-	// human-readable description of this provider key
-	Description *string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this provider key
+	// true keeps the agent's live session up and linked to the soft-deleted record; it
+	// is listed as a durable: false Agent. Absent or false disconnects it. Any other
+	// value returns 400.
+	KeepSession *string `json:"keep_session,omitzero"`
+}
+
+func (x *AgentDelete) String() string {
+	return fmt.Sprintf("AgentDelete{ID: %v}", x.ID)
+
+}
+
+func (x *AgentDelete) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "AgentDelete {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
+	fmt.Fprintf(tw, "\tKeepSession\t%v\n", x.KeepSession)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type AgentUpdate struct {
+	// unique identifier for this Agent
+	ID string `json:"id,omitzero"`
+	// human-readable name of this Agent, generated by the server if none is given. max
+	// 255 bytes. An empty name returns 400.
+	Name *string `json:"name,omitzero"`
+	// arbitrary user-defined machine-readable data of this Agent. optional, max 4096
+	// bytes. An empty value clears it.
 	Metadata *string `json:"metadata,omitzero"`
 }
 
-func (x *AIGatewayProviderKeyUpdate) String() string {
-	return fmt.Sprintf("AIGatewayProviderKeyUpdate{ID: %v}", x.ID)
+func (x *AgentUpdate) String() string {
+	return fmt.Sprintf("AgentUpdate{ID: %v}", x.ID)
 
 }
 
-func (x *AIGatewayProviderKeyUpdate) GoString() string {
+func (x *AgentUpdate) GoString() string {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayProviderKeyUpdate {\n")
+	fmt.Fprintf(&b, "AgentUpdate {\n")
 	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
 	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
+	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
 	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
 }
 
-type AIGatewayProviderKey struct {
-	// unique identifier for this provider key
+type AgentRestore struct {
+	// unique identifier for this Agent
 	ID string `json:"id,omitzero"`
-	// URI of this AI Gateway Provider Key API resource
-	URI string `json:"uri,omitzero"`
-	// Timestamp when the provider key was created (RFC 3339 format)
-	CreatedAt string `json:"created_at,omitzero"`
-	// Timestamp when the provider key was last updated (RFC 3339 format)
-	UpdatedAt string `json:"updated_at,omitzero"`
-	// which AI provider this key is for, e.g. "openai", "anthropic"
-	ProviderID string `json:"provider_id,omitzero"`
-	// human-readable description of this provider key
-	Description string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this provider key
-	Metadata string `json:"metadata,omitzero"`
-	// reference to who created this provider key
-	CreatedBy Ref `json:"created_by,omitzero"`
-	// reference to who last updated this provider key
-	LastUpdatedBy Ref `json:"last_updated_by,omitzero"`
-	// reference to the AI Gateway API Key this provider key is attached to
-	AIGatewayAPIKey Ref `json:"ai_gateway_api_key,omitzero"`
-	// redacted display form of the key value, e.g. sk-abc***xyz
-	DisplayName string `json:"display_name,omitzero"`
-	// Timestamp when the provider key was last used (RFC 3339 format)
-	LastUsed *string `json:"last_used,omitzero"`
+	// if true, only the principal that owns the Agent can restore it. Other callers,
+	// an account admin included, get an error that names the owner.
+	RequireOwner bool `json:"require_owner,omitzero"`
 }
 
-func (x *AIGatewayProviderKey) String() string {
-	return fmt.Sprintf("AIGatewayProviderKey{ID: %v}", x.ID)
+func (x *AgentRestore) String() string {
+	return fmt.Sprintf("AgentRestore{ID: %v}", x.ID)
 
 }
 
-func (x *AIGatewayProviderKey) GoString() string {
+func (x *AgentRestore) GoString() string {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayProviderKey {\n")
+	fmt.Fprintf(&b, "AgentRestore {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
+	fmt.Fprintf(tw, "\tRequireOwner\t%v\n", x.RequireOwner)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type Agent struct {
+	// unique identifier for this Agent
+	ID string `json:"id,omitzero"`
+	// URI of this Agent API resource
+	URI string `json:"uri,omitzero"`
+	// human-readable name of this Agent, generated by the server if none is given. max
+	// 255 bytes.
+	Name string `json:"name,omitzero"`
+	// arbitrary user-defined machine-readable data of this Agent. optional, max 4096
+	// bytes.
+	Metadata string `json:"metadata,omitzero"`
+	// timestamp when the Agent was created, RFC 3339 format
+	CreatedAt string `json:"created_at,omitzero"`
+	// the principal who owns this Agent. Omitted for a live session with no record.
+	Principal *Ref `json:"principal,omitzero"`
+	// the unrevoked Personal Access Tokens that this Agent used
+	Credentials []Ref `json:"credentials,omitzero"`
+	// timestamp when the Agent was soft-deleted, RFC 3339 format. Omitted if the Agent
+	// is live.
+	DeletedAt *string `json:"deleted_at,omitzero"`
+	// ID of the retired Agent that this Agent replaced, if any
+	PreviousAgentID *string `json:"previous_agent_id,omitzero"`
+	// ID of the account that owns this Agent (ac_-prefixed)
+	AccountID string `json:"account_id,omitzero"`
+	// true for a registered Agent, which keeps its ID while it is offline. A durable:
+	// false Agent is either a live session with no record, whose id is the tunnel
+	// session ID, or an unregistered Agent, which has deleted_at set. Either is listed
+	// only while it is online.
+	Durable bool `json:"durable,omitzero"`
+	// connected while the Agent has a live session, otherwise disconnected. Omitted
+	// where live sessions are not read.
+	Status *string `json:"status,omitzero"`
+	// timestamp when the current session started, RFC 3339 format. Omitted when
+	// disconnected.
+	StartedAt *string `json:"started_at,omitzero"`
+	// region of the current session. Omitted when disconnected.
+	Region *string `json:"region,omitzero"`
+	// observed public IP address of the current session. Omitted when disconnected.
+	IP *string `json:"ip,omitzero"`
+	// timestamp when the Agent's most recent session ended, RFC 3339 format. Omitted
+	// if it never disconnected.
+	LastSeen *string `json:"last_seen,omitzero"`
+	// version of the agent, as it reported at its last connect. Omitted until the
+	// first connect.
+	AgentVersion *string `json:"agent_version,omitzero"`
+	// kind of client, for example ngrok-agent. Omitted until the first connect.
+	ClientType *string `json:"client_type,omitzero"`
+	// operating system of the agent, for example linux. Omitted until the first
+	// connect.
+	OS *string `json:"os,omitzero"`
+	// CPU architecture of the agent, for example amd64. Omitted until the first
+	// connect.
+	Arch *string `json:"arch,omitzero"`
+	// the remote actions the agent supports. No API call acts on them yet. Omitted
+	// until the first connect, and on a durable: false Agent listed from a live
+	// session.
+	Capabilities *AgentCapabilities `json:"capabilities,omitzero"`
+	// the deprecation of the agent's version, from its live session. Omitted when
+	// disconnected or when the version is not deprecated.
+	DeprecationWarning *AgentDeprecationWarning `json:"deprecation_warning,omitzero"`
+}
+
+func (x *Agent) String() string {
+	return fmt.Sprintf("Agent{ID: %v}", x.ID)
+
+}
+
+func (x *Agent) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "Agent {\n")
 	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
 	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
 	fmt.Fprintf(tw, "\tURI\t%v\n", x.URI)
-	fmt.Fprintf(tw, "\tCreatedAt\t%v\n", x.CreatedAt)
-	fmt.Fprintf(tw, "\tUpdatedAt\t%v\n", x.UpdatedAt)
-	fmt.Fprintf(tw, "\tProviderID\t%v\n", x.ProviderID)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
+	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
 	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
-	fmt.Fprintf(tw, "\tCreatedBy\t%v\n", x.CreatedBy)
-	fmt.Fprintf(tw, "\tLastUpdatedBy\t%v\n", x.LastUpdatedBy)
-	fmt.Fprintf(tw, "\tAIGatewayAPIKey\t%v\n", x.AIGatewayAPIKey)
-	fmt.Fprintf(tw, "\tDisplayName\t%v\n", x.DisplayName)
-	fmt.Fprintf(tw, "\tLastUsed\t%v\n", x.LastUsed)
+	fmt.Fprintf(tw, "\tCreatedAt\t%v\n", x.CreatedAt)
+	fmt.Fprintf(tw, "\tPrincipal\t%v\n", x.Principal)
+	fmt.Fprintf(tw, "\tCredentials\t%v\n", x.Credentials)
+	fmt.Fprintf(tw, "\tDeletedAt\t%v\n", x.DeletedAt)
+	fmt.Fprintf(tw, "\tPreviousAgentID\t%v\n", x.PreviousAgentID)
+	fmt.Fprintf(tw, "\tAccountID\t%v\n", x.AccountID)
+	fmt.Fprintf(tw, "\tDurable\t%v\n", x.Durable)
+	fmt.Fprintf(tw, "\tStatus\t%v\n", x.Status)
+	fmt.Fprintf(tw, "\tStartedAt\t%v\n", x.StartedAt)
+	fmt.Fprintf(tw, "\tRegion\t%v\n", x.Region)
+	fmt.Fprintf(tw, "\tIP\t%v\n", x.IP)
+	fmt.Fprintf(tw, "\tLastSeen\t%v\n", x.LastSeen)
+	fmt.Fprintf(tw, "\tAgentVersion\t%v\n", x.AgentVersion)
+	fmt.Fprintf(tw, "\tClientType\t%v\n", x.ClientType)
+	fmt.Fprintf(tw, "\tOS\t%v\n", x.OS)
+	fmt.Fprintf(tw, "\tArch\t%v\n", x.Arch)
+	fmt.Fprintf(tw, "\tCapabilities\t%v\n", x.Capabilities)
+	fmt.Fprintf(tw, "\tDeprecationWarning\t%v\n", x.DeprecationWarning)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
 }
 
-type AIGatewayProviderKeyPaging struct {
-	// Expects a resource ID as its input. Returns earlier entries in the result set,
-	// sorted by ID.
-	BeforeID *string `json:"before_id,omitzero"`
-	// Constrains the number of results in the dataset.
-	Limit *string `json:"limit,omitzero"`
-	// Filter by the AI Gateway API Key ID this provider key is attached to.
-	AIGatewayAPIKeyID *string `json:"ai_gateway_api_key_id,omitzero"`
+type AgentDeprecationWarning struct {
+	// the lowest agent version supported from the deadline on
+	NextMinVersion string `json:"next_min_version,omitzero"`
+	// timestamp when versions below next_min_version stop being supported, RFC 3339
+	// format. Omitted if there is no date.
+	Deadline *string `json:"deadline,omitzero"`
 }
 
-func (x *AIGatewayProviderKeyPaging) String() string {
+func (x *AgentDeprecationWarning) String() string {
 	return x.GoString()
 }
 
-func (x *AIGatewayProviderKeyPaging) GoString() string {
+func (x *AgentDeprecationWarning) GoString() string {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayProviderKeyPaging {\n")
+	fmt.Fprintf(&b, "AgentDeprecationWarning {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tNextMinVersion\t%v\n", x.NextMinVersion)
+	fmt.Fprintf(tw, "\tDeadline\t%v\n", x.Deadline)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type AgentCapabilities struct {
+	// whether the agent can be stopped remotely
+	Stop AgentCapability `json:"stop,omitzero"`
+	// whether the agent can be restarted remotely
+	Restart AgentCapability `json:"restart,omitzero"`
+	// whether the agent can be updated remotely
+	Update AgentCapability `json:"update,omitzero"`
+}
+
+func (x *AgentCapabilities) String() string {
+	return x.GoString()
+}
+
+func (x *AgentCapabilities) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "AgentCapabilities {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tStop\t%v\n", x.Stop)
+	fmt.Fprintf(tw, "\tRestart\t%v\n", x.Restart)
+	fmt.Fprintf(tw, "\tUpdate\t%v\n", x.Update)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type AgentCapability struct {
+	// true if the agent supports the action
+	Supported bool `json:"supported,omitzero"`
+	// why the agent does not support the action. Omitted if it does, or gave no
+	// reason.
+	UnsupportedReason *string `json:"unsupported_reason,omitzero"`
+}
+
+func (x *AgentCapability) String() string {
+	return x.GoString()
+}
+
+func (x *AgentCapability) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "AgentCapability {\n")
+	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
+	fmt.Fprintf(tw, "\tSupported\t%v\n", x.Supported)
+	fmt.Fprintf(tw, "\tUnsupportedReason\t%v\n", x.UnsupportedReason)
+	tw.Flush()
+	fmt.Fprintf(&b, "}\n")
+	return b.String()
+}
+
+type AgentListArgs struct {
+	// An opaque value taken from next_page_uri. It is not an Agent ID, and clients
+	// must not build one.
+	BeforeID *string `json:"before_id,omitzero"`
+	// Constrains the number of results in the dataset. See the API Overview
+	// (https://ngrok.com/docs/api/index#pagination) for details.
+	Limit *string `json:"limit,omitzero"`
+	// A CEL expression to filter the list results. Supports logical and comparison
+	// operators to match on name, durable, status, os, arch, region, agent_version,
+	// client_type, metadata and principal.id. See ngrok API Filtering for syntax and
+	// field details: https://ngrok.com/docs/api/api-filtering
+	// (https://ngrok.com/docs/api/api-filtering).
+	Filter *string `json:"filter,omitzero"`
+}
+
+func (x *AgentListArgs) String() string {
+	return x.GoString()
+}
+
+func (x *AgentListArgs) GoString() string {
+	var b bytes.Buffer
+	fmt.Fprintf(&b, "AgentListArgs {\n")
 	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
 	fmt.Fprintf(tw, "\tBeforeID\t%v\n", x.BeforeID)
 	fmt.Fprintf(tw, "\tLimit\t%v\n", x.Limit)
-	fmt.Fprintf(tw, "\tAIGatewayAPIKeyID\t%v\n", x.AIGatewayAPIKeyID)
+	fmt.Fprintf(tw, "\tFilter\t%v\n", x.Filter)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
 }
 
-type AIGatewayProviderKeyList struct {
-	// the list of AI Gateway Provider Keys for this AI Gateway API Key
-	AiGatewayProviderKeys []AIGatewayProviderKey `json:"ai_gateway_provider_keys,omitzero"`
-	URI                   string                 `json:"uri,omitzero"`
-	// URI of the next page of results, or null if there is no next page
-	NextPageURI *string `json:"next_page_uri,omitzero"`
-}
-
-func (x *AIGatewayProviderKeyList) String() string {
-	return x.GoString()
-}
-
-func (x *AIGatewayProviderKeyList) GoString() string {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayProviderKeyList {\n")
-	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tAiGatewayProviderKeys\t%v\n", x.AiGatewayProviderKeys)
-	fmt.Fprintf(tw, "\tURI\t%v\n", x.URI)
-	fmt.Fprintf(tw, "\tNextPageURI\t%v\n", x.NextPageURI)
-	tw.Flush()
-	fmt.Fprintf(&b, "}\n")
-	return b.String()
-}
-
-type AIGatewayAPIKeyCreate struct {
-	// human-readable description of this API key
-	Description string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this API key
-	Metadata string `json:"metadata,omitzero"`
-	// unique identifier of the AI Gateway endpoint this key is associated with
-	EndpointID string `json:"endpoint_id,omitzero"`
-	// optional list of provider keys to attach to this managed key at create time
-	ProviderKeys []AIGatewayAPIKeyProviderKeyCreate `json:"provider_keys,omitzero"`
-}
-
-func (x *AIGatewayAPIKeyCreate) String() string {
-	return x.GoString()
-}
-
-func (x *AIGatewayAPIKeyCreate) GoString() string {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayAPIKeyCreate {\n")
-	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
-	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
-	fmt.Fprintf(tw, "\tEndpointID\t%v\n", x.EndpointID)
-	fmt.Fprintf(tw, "\tProviderKeys\t%v\n", x.ProviderKeys)
-	tw.Flush()
-	fmt.Fprintf(&b, "}\n")
-	return b.String()
-}
-
-type AIGatewayAPIKeyUpdate struct {
-	// unique identifier for this API key
-	ID string `json:"id,omitzero"`
-	// human-readable description of this API key
-	Description *string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this API key
-	Metadata *string `json:"metadata,omitzero"`
-	// unique identifier of the AI Gateway endpoint to associate this key with
-	EndpointID *string `json:"endpoint_id,omitzero"`
-}
-
-func (x *AIGatewayAPIKeyUpdate) String() string {
-	return fmt.Sprintf("AIGatewayAPIKeyUpdate{ID: %v}", x.ID)
-
-}
-
-func (x *AIGatewayAPIKeyUpdate) GoString() string {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayAPIKeyUpdate {\n")
-	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
-	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
-	fmt.Fprintf(tw, "\tEndpointID\t%v\n", x.EndpointID)
-	tw.Flush()
-	fmt.Fprintf(&b, "}\n")
-	return b.String()
-}
-
-type AIGatewayAPIKey struct {
-	// unique identifier for this API key
-	ID string `json:"id,omitzero"`
-	// URI of this AI Gateway API Key API resource
+type AgentList struct {
+	// the list of Agents of this account
+	Agents []Agent `json:"agents,omitzero"`
+	// URI of the Agent list API resource
 	URI string `json:"uri,omitzero"`
-	// Timestamp when the API key was created (RFC 3339 format)
-	CreatedAt string `json:"created_at,omitzero"`
-	// Timestamp when the API key was last updated (RFC 3339 format)
-	UpdatedAt string `json:"updated_at,omitzero"`
-	// human-readable description of this API key
-	Description string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this API key
-	Metadata string `json:"metadata,omitzero"`
-	// reference to who created this API key
-	CreatedBy Ref `json:"created_by,omitzero"`
-	// reference to who last updated this API key
-	LastUpdatedBy Ref `json:"last_updated_by,omitzero"`
-	// reference to the AI Gateway endpoint this key is associated with
-	Endpoint Ref `json:"endpoint,omitzero"`
-	// the API key token. Only provided when the key is first created.
-	Token       string  `json:"token,omitzero"`
-	DisplayName string  `json:"display_name,omitzero"`
-	LastUsed    *string `json:"last_used,omitzero"`
-	// provider keys attached to this managed key
-	ProviderKeys []AIGatewayProviderKey `json:"provider_keys,omitzero"`
-}
-
-func (x *AIGatewayAPIKey) String() string {
-	return fmt.Sprintf("AIGatewayAPIKey{ID: %v}", x.ID)
-
-}
-
-func (x *AIGatewayAPIKey) GoString() string {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayAPIKey {\n")
-	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
-	fmt.Fprintf(tw, "\tURI\t%v\n", x.URI)
-	fmt.Fprintf(tw, "\tCreatedAt\t%v\n", x.CreatedAt)
-	fmt.Fprintf(tw, "\tUpdatedAt\t%v\n", x.UpdatedAt)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
-	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
-	fmt.Fprintf(tw, "\tCreatedBy\t%v\n", x.CreatedBy)
-	fmt.Fprintf(tw, "\tLastUpdatedBy\t%v\n", x.LastUpdatedBy)
-	fmt.Fprintf(tw, "\tEndpoint\t%v\n", x.Endpoint)
-	fmt.Fprintf(tw, "\tToken\t%v\n", x.Token)
-	fmt.Fprintf(tw, "\tDisplayName\t%v\n", x.DisplayName)
-	fmt.Fprintf(tw, "\tLastUsed\t%v\n", x.LastUsed)
-	fmt.Fprintf(tw, "\tProviderKeys\t%v\n", x.ProviderKeys)
-	tw.Flush()
-	fmt.Fprintf(&b, "}\n")
-	return b.String()
-}
-
-type AIGatewayAPIKeyProviderKeyCreate struct {
-	// which AI provider this key is for, ex: "openai" / "anthropic"
-	ProviderID string `json:"provider_id,omitzero"`
-	// user-friendly label for this key
-	Name string `json:"name,omitzero"`
-	// plaintext provider key value — write-only input
-	Value string `json:"value,omitzero"`
-	// human-readable description of this provider key
-	Description string `json:"description,omitzero"`
-	// arbitrary user-defined metadata for this provider key
-	Metadata string `json:"metadata,omitzero"`
-}
-
-func (x *AIGatewayAPIKeyProviderKeyCreate) String() string {
-	return x.GoString()
-}
-
-func (x *AIGatewayAPIKeyProviderKeyCreate) GoString() string {
-	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayAPIKeyProviderKeyCreate {\n")
-	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tProviderID\t%v\n", x.ProviderID)
-	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
-	fmt.Fprintf(tw, "\tValue\t%v\n", x.Value)
-	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
-	fmt.Fprintf(tw, "\tMetadata\t%v\n", x.Metadata)
-	tw.Flush()
-	fmt.Fprintf(&b, "}\n")
-	return b.String()
-}
-
-type AIGatewayAPIKeyList struct {
-	// the list of AI Gateway API Keys for this account
-	AiGatewayApiKeys []AIGatewayAPIKey `json:"ai_gateway_api_keys,omitzero"`
-	URI              string            `json:"uri,omitzero"`
-	// URI of the next page of results, or null if there is no next page
+	// URI of the next page, or null if there is no next page. A full last page can
+	// link to an empty page.
 	NextPageURI *string `json:"next_page_uri,omitzero"`
 }
 
-func (x *AIGatewayAPIKeyList) String() string {
+func (x *AgentList) String() string {
 	return x.GoString()
 }
 
-func (x *AIGatewayAPIKeyList) GoString() string {
+func (x *AgentList) GoString() string {
 	var b bytes.Buffer
-	fmt.Fprintf(&b, "AIGatewayAPIKeyList {\n")
+	fmt.Fprintf(&b, "AgentList {\n")
 	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
-	fmt.Fprintf(tw, "\tAiGatewayApiKeys\t%v\n", x.AiGatewayApiKeys)
+	fmt.Fprintf(tw, "\tAgents\t%v\n", x.Agents)
 	fmt.Fprintf(tw, "\tURI\t%v\n", x.URI)
 	fmt.Fprintf(tw, "\tNextPageURI\t%v\n", x.NextPageURI)
 	tw.Flush()
@@ -1021,15 +1153,15 @@ func (x *BrowserSession) GoString() string {
 type UserAgent struct {
 	// raw User-Agent request header
 	Raw string `json:"raw,omitzero"`
-	// browser name (e.g. Chrome)
+	// browser name (for example, Chrome)
 	BrowserName string `json:"browser_name,omitzero"`
-	// browser version (e.g. 102)
+	// browser version (for example, 102)
 	BrowserVersion string `json:"browser_version,omitzero"`
-	// type of device (e.g. Desktop)
+	// type of device (for example, Desktop)
 	DeviceType string `json:"device_type,omitzero"`
-	// operating system name (e.g. MacOS)
+	// operating system name (for example, MacOS)
 	OSName string `json:"os_name,omitzero"`
-	// operating system version (e.g. 10.15.7)
+	// operating system version (for example, 10.15.7)
 	OSVersion string `json:"os_version,omitzero"`
 }
 
@@ -1153,9 +1285,9 @@ func (x *ApplicationUserList) GoString() string {
 }
 
 type IdentityProvider struct {
-	// name of the identity provider (e.g. Google)
+	// name of the identity provider (for example, Google)
 	Name string `json:"name,omitzero"`
-	// URL of the identity provider (e.g. https://accounts.google.com
+	// URL of the identity provider (for example, https://accounts.google.com
 	// (https://accounts.google.com))
 	URL string `json:"url,omitzero"`
 }
@@ -1660,7 +1792,7 @@ type TunnelGroupBackend struct {
 	Description string `json:"description,omitzero"`
 	// arbitrary user-defined machine-readable data of this backend. Optional
 	Metadata string `json:"metadata,omitzero"`
-	// labels to watch for tunnels on, e.g. app->foo, dc->bar
+	// labels to watch for tunnels on, for example app->foo, dc->bar
 	Labels map[string]string `json:"labels,omitzero"`
 	// tunnels matching this backend
 	Tunnels []Ref `json:"tunnels,omitzero"`
@@ -1692,7 +1824,7 @@ type TunnelGroupBackendCreate struct {
 	Description string `json:"description,omitzero"`
 	// arbitrary user-defined machine-readable data of this backend. Optional
 	Metadata string `json:"metadata,omitzero"`
-	// labels to watch for tunnels on, e.g. app->foo, dc->bar
+	// labels to watch for tunnels on, for example app->foo, dc->bar
 	Labels map[string]string `json:"labels,omitzero"`
 }
 
@@ -1718,7 +1850,7 @@ type TunnelGroupBackendUpdate struct {
 	Description *string `json:"description,omitzero"`
 	// arbitrary user-defined machine-readable data of this backend. Optional
 	Metadata *string `json:"metadata,omitzero"`
-	// labels to watch for tunnels on, e.g. app->foo, dc->bar
+	// labels to watch for tunnels on, for example app->foo, dc->bar
 	Labels map[string]string `json:"labels,omitzero"`
 }
 
@@ -2122,17 +2254,20 @@ type CredentialCreate struct {
 	// 4096 bytes.
 	Metadata string `json:"metadata,omitzero"`
 	// optional list of ACL rules. If unspecified, the credential will have no
-	// restrictions. The only allowed ACL rule at this time is the bind rule. The bind
-	// rule allows the caller to restrict what domains, addresses, and labels the token
-	// is allowed to bind. For example, to allow the token to open a tunnel on
-	// example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
+	// restrictions. ACL rules include the bind rule and the traffic_policy:deny rule.
+	// The bind rule allows the caller to restrict what domains, addresses, and labels
+	// the token is allowed to bind. For example, to allow the token to open a tunnel
+	// on example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
 	// rules for domains may specify a leading wildcard to match multiple domains with
 	// a common suffix. For example, you may specify a rule of bind:*.example.com which
 	// will allow x.example.com, y.example.com, *.example.com, etc. Bind rules for
 	// labels may specify a wildcard key and/or value to match multiple labels. For
 	// example, you may specify a rule of bind:*=example which will allow x=example,
-	// y=example, etc. A rule of '*' is equivalent to no acl at all and will explicitly
-	// permit all actions.
+	// y=example, etc. The traffic_policy:deny rule stops the token from setting a
+	// Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic
+	// Policy to forward traffic to any other endpoint in the account. This is true
+	// even when bind rules restrict the endpoints it can create. A rule of '*' permits
+	// all binds. It does not override traffic_policy:deny.
 	ACL []string `json:"acl,omitzero"`
 	// If supplied at credential creation, ownership will be assigned to the specified
 	// User or Service User. Only admins may specify an owner other than themselves.
@@ -2167,17 +2302,20 @@ type CredentialUpdate struct {
 	// 4096 bytes.
 	Metadata *string `json:"metadata,omitzero"`
 	// optional list of ACL rules. If unspecified, the credential will have no
-	// restrictions. The only allowed ACL rule at this time is the bind rule. The bind
-	// rule allows the caller to restrict what domains, addresses, and labels the token
-	// is allowed to bind. For example, to allow the token to open a tunnel on
-	// example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
+	// restrictions. ACL rules include the bind rule and the traffic_policy:deny rule.
+	// The bind rule allows the caller to restrict what domains, addresses, and labels
+	// the token is allowed to bind. For example, to allow the token to open a tunnel
+	// on example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
 	// rules for domains may specify a leading wildcard to match multiple domains with
 	// a common suffix. For example, you may specify a rule of bind:*.example.com which
 	// will allow x.example.com, y.example.com, *.example.com, etc. Bind rules for
 	// labels may specify a wildcard key and/or value to match multiple labels. For
 	// example, you may specify a rule of bind:*=example which will allow x=example,
-	// y=example, etc. A rule of '*' is equivalent to no acl at all and will explicitly
-	// permit all actions.
+	// y=example, etc. The traffic_policy:deny rule stops the token from setting a
+	// Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic
+	// Policy to forward traffic to any other endpoint in the account. This is true
+	// even when bind rules restrict the endpoints it can create. A rule of '*' permits
+	// all binds. It does not override traffic_policy:deny.
 	ACL []string `json:"acl,omitzero"`
 }
 
@@ -2217,17 +2355,20 @@ type Credential struct {
 	// otherwise it is null.
 	Token *string `json:"token,omitzero"`
 	// optional list of ACL rules. If unspecified, the credential will have no
-	// restrictions. The only allowed ACL rule at this time is the bind rule. The bind
-	// rule allows the caller to restrict what domains, addresses, and labels the token
-	// is allowed to bind. For example, to allow the token to open a tunnel on
-	// example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
+	// restrictions. ACL rules include the bind rule and the traffic_policy:deny rule.
+	// The bind rule allows the caller to restrict what domains, addresses, and labels
+	// the token is allowed to bind. For example, to allow the token to open a tunnel
+	// on example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
 	// rules for domains may specify a leading wildcard to match multiple domains with
 	// a common suffix. For example, you may specify a rule of bind:*.example.com which
 	// will allow x.example.com, y.example.com, *.example.com, etc. Bind rules for
 	// labels may specify a wildcard key and/or value to match multiple labels. For
 	// example, you may specify a rule of bind:*=example which will allow x=example,
-	// y=example, etc. A rule of '*' is equivalent to no acl at all and will explicitly
-	// permit all actions.
+	// y=example, etc. The traffic_policy:deny rule stops the token from setting a
+	// Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic
+	// Policy to forward traffic to any other endpoint in the account. This is true
+	// even when bind rules restrict the endpoints it can create. A rule of '*' permits
+	// all binds. It does not override traffic_policy:deny.
 	ACL []string `json:"acl,omitzero"`
 	// If supplied at credential creation, ownership will be assigned to the specified
 	// User or Service User. Only admins may specify an owner other than themselves.
@@ -2680,7 +2821,8 @@ type EndpointOAuthGitHub struct {
 	ClientSecret *string `json:"client_secret,omitzero"`
 	// a list of provider-specific OAuth scopes with the permissions your OAuth app
 	// would like to ask for. these may not be set if you are using the ngrok-managed
-	// oauth app (i.e. you must pass both client_id and client_secret to set scopes)
+	// oauth app (that is, you must pass both client_id and client_secret to set
+	// scopes)
 	Scopes []string `json:"scopes,omitzero"`
 	// a list of email addresses of users authenticated by identity provider who are
 	// allowed access to the endpoint
@@ -2690,7 +2832,7 @@ type EndpointOAuthGitHub struct {
 	EmailDomains []string `json:"email_domains,omitzero"`
 	// a list of github teams identifiers. users will be allowed access to the endpoint
 	// if they are a member of any of these teams. identifiers should be in the 'slug'
-	// format qualified with the org name, e.g. org-name/team-name
+	// format qualified with the org name, for example org-name/team-name
 	Teams []string `json:"teams,omitzero"`
 	// a list of github org identifiers. users who are members of any of the listed
 	// organizations will be allowed access. identifiers should be the organization's
@@ -2731,7 +2873,8 @@ type EndpointOAuthFacebook struct {
 	ClientSecret *string `json:"client_secret,omitzero"`
 	// a list of provider-specific OAuth scopes with the permissions your OAuth app
 	// would like to ask for. these may not be set if you are using the ngrok-managed
-	// oauth app (i.e. you must pass both client_id and client_secret to set scopes)
+	// oauth app (that is, you must pass both client_id and client_secret to set
+	// scopes)
 	Scopes []string `json:"scopes,omitzero"`
 	// a list of email addresses of users authenticated by identity provider who are
 	// allowed access to the endpoint
@@ -2772,7 +2915,8 @@ type EndpointOAuthMicrosoft struct {
 	ClientSecret *string `json:"client_secret,omitzero"`
 	// a list of provider-specific OAuth scopes with the permissions your OAuth app
 	// would like to ask for. these may not be set if you are using the ngrok-managed
-	// oauth app (i.e. you must pass both client_id and client_secret to set scopes)
+	// oauth app (that is, you must pass both client_id and client_secret to set
+	// scopes)
 	Scopes []string `json:"scopes,omitzero"`
 	// a list of email addresses of users authenticated by identity provider who are
 	// allowed access to the endpoint
@@ -2813,7 +2957,8 @@ type EndpointOAuthGoogle struct {
 	ClientSecret *string `json:"client_secret,omitzero"`
 	// a list of provider-specific OAuth scopes with the permissions your OAuth app
 	// would like to ask for. these may not be set if you are using the ngrok-managed
-	// oauth app (i.e. you must pass both client_id and client_secret to set scopes)
+	// oauth app (that is, you must pass both client_id and client_secret to set
+	// scopes)
 	Scopes []string `json:"scopes,omitzero"`
 	// a list of email addresses of users authenticated by identity provider who are
 	// allowed access to the endpoint
@@ -2965,12 +3110,12 @@ type EndpointSAML struct {
 	// The full XML IdP EntityDescriptor. Your IdP may provide this to you as a a file
 	// to download or as a URL.
 	IdPMetadata string `json:"idp_metadata,omitzero"`
-	// If true, indicates that whenever we redirect a user to the IdP for
+	// If true, indicates that whenever ngrok redirects a user to the IdP for
 	// authentication that the IdP must prompt the user for authentication credentials
 	// even if the user already has a valid session with the IdP.
 	ForceAuthn bool `json:"force_authn,omitzero"`
-	// If true, the IdP may initiate a login directly (e.g. the user does not need to
-	// visit the endpoint first and then be redirected). The IdP should set the
+	// If true, the IdP may initiate a login directly (for example, the user does not
+	// need to visit the endpoint first and then be redirected). The IdP should set the
 	// RelayState parameter to the target URL of the resource they want the user to be
 	// redirected to after the SAML login assertion has been processed.
 	AllowIdPInitiated *bool `json:"allow_idp_initiated,omitzero"`
@@ -2991,7 +3136,7 @@ type EndpointSAML struct {
 	SingleLogoutURL string `json:"single_logout_url,omitzero"`
 	// PEM-encoded x.509 certificate of the key pair that is used to sign all SAML
 	// requests that the ngrok SP makes to the IdP. Many IdPs do not support request
-	// signing verification, but we highly recommend specifying this in the IdP's
+	// signing verification, but ngrok highly recommends specifying this in the IdP's
 	// configuration if it is supported.
 	RequestSigningCertificatePEM string `json:"request_signing_certificate_pem,omitzero"`
 	// A public URL where the SP's metadata is hosted. If an IdP supports dynamic
@@ -3052,12 +3197,12 @@ type EndpointSAMLMutate struct {
 	// The full XML IdP EntityDescriptor. Your IdP may provide this to you as a a file
 	// to download or as a URL.
 	IdPMetadata string `json:"idp_metadata,omitzero"`
-	// If true, indicates that whenever we redirect a user to the IdP for
+	// If true, indicates that whenever ngrok redirects a user to the IdP for
 	// authentication that the IdP must prompt the user for authentication credentials
 	// even if the user already has a valid session with the IdP.
 	ForceAuthn bool `json:"force_authn,omitzero"`
-	// If true, the IdP may initiate a login directly (e.g. the user does not need to
-	// visit the endpoint first and then be redirected). The IdP should set the
+	// If true, the IdP may initiate a login directly (for example, the user does not
+	// need to visit the endpoint first and then be redirected). The IdP should set the
 	// RelayState parameter to the target URL of the resource they want the user to be
 	// redirected to after the SAML login assertion has been processed.
 	AllowIdPInitiated *bool `json:"allow_idp_initiated,omitzero"`
@@ -3235,7 +3380,7 @@ type EndpointTrafficPolicy struct {
 	// true if the module will be applied to traffic, false to disable. default true if
 	// unspecified
 	Enabled *bool `json:"enabled,omitzero"`
-	// the traffic policy that should be applied to the traffic on your endpoint.
+	// the Traffic Policy that should be applied to the traffic on your endpoint.
 	Value string `json:"value,omitzero"`
 }
 
@@ -3314,7 +3459,7 @@ type HTTPSEdgeRouteCreate struct {
 	// websocket to tcp adapter configuration or null
 	WebsocketTCPConverter *EndpointWebsocketTCPConverter `json:"websocket_tcp_converter,omitzero"`
 	UserAgentFilter       *EndpointUserAgentFilter       `json:"user_agent_filter,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -3388,7 +3533,7 @@ type HTTPSEdgeRouteUpdate struct {
 	// websocket to tcp adapter configuration or null
 	WebsocketTCPConverter *EndpointWebsocketTCPConverter `json:"websocket_tcp_converter,omitzero"`
 	UserAgentFilter       *EndpointUserAgentFilter       `json:"user_agent_filter,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -3468,7 +3613,7 @@ type HTTPSEdgeRoute struct {
 	// websocket to tcp adapter configuration or null
 	WebsocketTCPConverter *EndpointWebsocketTCPConverter `json:"websocket_tcp_converter,omitzero"`
 	UserAgentFilter       *EndpointUserAgentFilter       `json:"user_agent_filter,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4107,7 +4252,7 @@ type TCPEdgeCreate struct {
 	// edge modules
 	Backend       *EndpointBackendMutate  `json:"backend,omitzero"`
 	IPRestriction *EndpointIPPolicyMutate `json:"ip_restriction,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4144,7 +4289,7 @@ type TCPEdgeUpdate struct {
 	// edge modules
 	Backend       *EndpointBackendMutate  `json:"backend,omitzero"`
 	IPRestriction *EndpointIPPolicyMutate `json:"ip_restriction,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4187,7 +4332,7 @@ type TCPEdge struct {
 	// edge modules
 	Backend       *EndpointBackend  `json:"backend,omitzero"`
 	IpRestriction *EndpointIPPolicy `json:"ip_restriction,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4253,7 +4398,7 @@ type TLSEdgeCreate struct {
 	IPRestriction  *EndpointIPPolicyMutate  `json:"ip_restriction,omitzero"`
 	MutualTLS      *EndpointMutualTLSMutate `json:"mutual_tls,omitzero"`
 	TLSTermination *EndpointTLSTermination  `json:"tls_termination,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4294,7 +4439,7 @@ type TLSEdgeUpdate struct {
 	IPRestriction  *EndpointIPPolicyMutate  `json:"ip_restriction,omitzero"`
 	MutualTLS      *EndpointMutualTLSMutate `json:"mutual_tls,omitzero"`
 	TLSTermination *EndpointTLSTermination  `json:"tls_termination,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4341,7 +4486,7 @@ type TLSEdge struct {
 	IpRestriction  *EndpointIPPolicy       `json:"ip_restriction,omitzero"`
 	MutualTls      *EndpointMutualTLS      `json:"mutual_tls,omitzero"`
 	TlsTermination *EndpointTLSTermination `json:"tls_termination,omitzero"`
-	// the traffic policy associated with this edge or null
+	// the Traffic Policy associated with this edge or null
 	TrafficPolicy *EndpointTrafficPolicy `json:"traffic_policy,omitzero"`
 }
 
@@ -4389,7 +4534,7 @@ type Endpoint struct {
 	Host     string `json:"host,omitzero"`
 	Port     int64  `json:"port,omitzero"`
 	// whether the endpoint is ephemeral (served directly by an agent-initiated tunnel)
-	// or edge (served by an edge) or cloud (represents a cloud endpoint)
+	// or edge (served by an edge) or cloud (represents a Cloud Endpoint)
 	Type string `json:"type,omitzero"`
 	// user-supplied metadata of the associated tunnel or edge object
 	Metadata string `json:"metadata,omitzero"`
@@ -4411,7 +4556,7 @@ type Endpoint struct {
 	URL string `json:"url,omitzero"`
 	// The ID of the owner (bot or user) that owns this endpoint
 	Principal *Ref `json:"principal,omitzero"`
-	// The traffic policy attached to this endpoint
+	// The Traffic Policy attached to this endpoint
 	TrafficPolicy string `json:"traffic_policy,omitzero"`
 	// the bindings associated with this endpoint
 	Bindings []string `json:"bindings,omitzero"`
@@ -4494,10 +4639,10 @@ func (x *EndpointList) GoString() string {
 type EndpointCreate struct {
 	// the url of the endpoint
 	URL string `json:"url,omitzero"`
-	// Type of endpoint. Only 'cloud' is currently supported (represents a cloud
-	// endpoint). Defaults to 'cloud' if not specified.
+	// Type of endpoint. Only 'cloud' is currently supported (represents a Cloud
+	// Endpoint). Defaults to 'cloud' if not specified.
 	Type string `json:"type,omitzero"`
-	// The traffic policy attached to this endpoint
+	// The Traffic Policy attached to this endpoint
 	TrafficPolicy string `json:"traffic_policy,omitzero"`
 	// user-supplied description of the associated tunnel
 	Description *string `json:"description,omitzero"`
@@ -4564,7 +4709,7 @@ type EndpointUpdate struct {
 	ID string `json:"id,omitzero"`
 	// the url of the endpoint
 	Url *string `json:"url,omitzero"`
-	// The traffic policy attached to this endpoint
+	// The Traffic Policy attached to this endpoint
 	TrafficPolicy *string `json:"traffic_policy,omitzero"`
 	// user-supplied description of the associated tunnel
 	Description *string `json:"description,omitzero"`
@@ -4841,6 +4986,14 @@ type EventTargetDatadog struct {
 	Service *string `json:"service,omitzero"`
 	// Datadog site to send event to.
 	Ddsite *string `json:"ddsite,omitzero"`
+	// Hostname of a Datadog-compatible log intake to send events to instead of a
+	// Datadog site, with an optional path prefix such as intake.example.com/dd. Events
+	// go to the /api/v2/logs path after the prefix over HTTPS. Set either this or
+	// ddsite, not both.
+	IntakeHost *string `json:"intake_host,omitzero"`
+	// How to send the API key. dd_api_key (the default) sends the DD-API-KEY header.
+	// bearer sends an Authorization: Bearer header.
+	AuthScheme *string `json:"auth_scheme,omitzero"`
 }
 
 func (x *EventTargetDatadog) String() string {
@@ -4855,6 +5008,8 @@ func (x *EventTargetDatadog) GoString() string {
 	fmt.Fprintf(tw, "\tDdtags\t%v\n", x.Ddtags)
 	fmt.Fprintf(tw, "\tService\t%v\n", x.Service)
 	fmt.Fprintf(tw, "\tDdsite\t%v\n", x.Ddsite)
+	fmt.Fprintf(tw, "\tIntakeHost\t%v\n", x.IntakeHost)
+	fmt.Fprintf(tw, "\tAuthScheme\t%v\n", x.AuthScheme)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
@@ -6159,7 +6314,7 @@ type ReservedDomain struct {
 	// jp, in, sa)
 	Region string `json:"region,omitzero"`
 	// DNS CNAME target for a custom hostname, or null if the reserved domain is a
-	// subdomain of an ngrok owned domain (e.g. *.ngrok.app)
+	// subdomain of an ngrok owned domain (for example, *.ngrok.app)
 	CNAMETarget *string `json:"cname_target,omitzero"`
 	// object referencing the TLS certificate used for connections to this domain. This
 	// can be either a user-uploaded certificate, the most recently issued automatic
@@ -6479,6 +6634,10 @@ type ServiceUser struct {
 	Active bool `json:"active,omitzero"`
 	// timestamp when the api key was created, RFC 3339 format
 	CreatedAt string `json:"created_at,omitzero"`
+	// roles the service user holds, in a fixed order. Accepts developer,
+	// developer-readonly, and team-manager. Roles limit the service user's access
+	// tokens. They do not limit its API keys.
+	Roles []string `json:"roles,omitzero"`
 }
 
 func (x *ServiceUser) String() string {
@@ -6495,6 +6654,7 @@ func (x *ServiceUser) GoString() string {
 	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
 	fmt.Fprintf(tw, "\tActive\t%v\n", x.Active)
 	fmt.Fprintf(tw, "\tCreatedAt\t%v\n", x.CreatedAt)
+	fmt.Fprintf(tw, "\tRoles\t%v\n", x.Roles)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
@@ -6505,6 +6665,9 @@ type ServiceUserCreate struct {
 	Name string `json:"name,omitzero"`
 	// whether or not the service is active
 	Active *bool `json:"active,omitzero"`
+	// roles the service user holds. Defaults to developer. Any other choice needs a
+	// plan with role-based access control.
+	Roles []string `json:"roles,omitzero"`
 }
 
 func (x *ServiceUserCreate) String() string {
@@ -6517,6 +6680,7 @@ func (x *ServiceUserCreate) GoString() string {
 	tw := tabwriter.NewWriter(&b, 0, 4, 0, ' ', 0)
 	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
 	fmt.Fprintf(tw, "\tActive\t%v\n", x.Active)
+	fmt.Fprintf(tw, "\tRoles\t%v\n", x.Roles)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
@@ -6528,6 +6692,9 @@ type ServiceUserUpdate struct {
 	Name *string `json:"name,omitzero"`
 	// whether or not the service is active
 	Active *bool `json:"active,omitzero"`
+	// roles that replace the service user's current roles. Any choice other than
+	// developer needs a plan with role-based access control.
+	Roles []string `json:"roles,omitzero"`
 }
 
 func (x *ServiceUserUpdate) String() string {
@@ -6542,6 +6709,7 @@ func (x *ServiceUserUpdate) GoString() string {
 	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
 	fmt.Fprintf(tw, "\tName\t%v\n", x.Name)
 	fmt.Fprintf(tw, "\tActive\t%v\n", x.Active)
+	fmt.Fprintf(tw, "\tRoles\t%v\n", x.Roles)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
@@ -6706,17 +6874,20 @@ type SSHCredentialCreate struct {
 	// max 4096 bytes.
 	Metadata string `json:"metadata,omitzero"`
 	// optional list of ACL rules. If unspecified, the credential will have no
-	// restrictions. The only allowed ACL rule at this time is the bind rule. The bind
-	// rule allows the caller to restrict what domains, addresses, and labels the token
-	// is allowed to bind. For example, to allow the token to open a tunnel on
-	// example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
+	// restrictions. ACL rules include the bind rule and the traffic_policy:deny rule.
+	// The bind rule allows the caller to restrict what domains, addresses, and labels
+	// the token is allowed to bind. For example, to allow the token to open a tunnel
+	// on example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
 	// rules for domains may specify a leading wildcard to match multiple domains with
 	// a common suffix. For example, you may specify a rule of bind:*.example.com which
 	// will allow x.example.com, y.example.com, *.example.com, etc. Bind rules for
 	// labels may specify a wildcard key and/or value to match multiple labels. For
 	// example, you may specify a rule of bind:*=example which will allow x=example,
-	// y=example, etc. A rule of '*' is equivalent to no acl at all and will explicitly
-	// permit all actions.
+	// y=example, etc. The traffic_policy:deny rule stops the token from setting a
+	// Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic
+	// Policy to forward traffic to any other endpoint in the account. This is true
+	// even when bind rules restrict the endpoints it can create. A rule of '*' permits
+	// all binds. It does not override traffic_policy:deny.
 	ACL []string `json:"acl,omitzero"`
 	// the PEM-encoded public key of the SSH keypair that will be used to authenticate
 	PublicKey string `json:"public_key,omitzero"`
@@ -6753,17 +6924,20 @@ type SSHCredentialUpdate struct {
 	// max 4096 bytes.
 	Metadata *string `json:"metadata,omitzero"`
 	// optional list of ACL rules. If unspecified, the credential will have no
-	// restrictions. The only allowed ACL rule at this time is the bind rule. The bind
-	// rule allows the caller to restrict what domains, addresses, and labels the token
-	// is allowed to bind. For example, to allow the token to open a tunnel on
-	// example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
+	// restrictions. ACL rules include the bind rule and the traffic_policy:deny rule.
+	// The bind rule allows the caller to restrict what domains, addresses, and labels
+	// the token is allowed to bind. For example, to allow the token to open a tunnel
+	// on example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
 	// rules for domains may specify a leading wildcard to match multiple domains with
 	// a common suffix. For example, you may specify a rule of bind:*.example.com which
 	// will allow x.example.com, y.example.com, *.example.com, etc. Bind rules for
 	// labels may specify a wildcard key and/or value to match multiple labels. For
 	// example, you may specify a rule of bind:*=example which will allow x=example,
-	// y=example, etc. A rule of '*' is equivalent to no acl at all and will explicitly
-	// permit all actions.
+	// y=example, etc. The traffic_policy:deny rule stops the token from setting a
+	// Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic
+	// Policy to forward traffic to any other endpoint in the account. This is true
+	// even when bind rules restrict the endpoints it can create. A rule of '*' permits
+	// all binds. It does not override traffic_policy:deny.
 	ACL []string `json:"acl,omitzero"`
 }
 
@@ -6801,17 +6975,20 @@ type SSHCredential struct {
 	// the PEM-encoded public key of the SSH keypair that will be used to authenticate
 	PublicKey string `json:"public_key,omitzero"`
 	// optional list of ACL rules. If unspecified, the credential will have no
-	// restrictions. The only allowed ACL rule at this time is the bind rule. The bind
-	// rule allows the caller to restrict what domains, addresses, and labels the token
-	// is allowed to bind. For example, to allow the token to open a tunnel on
-	// example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
+	// restrictions. ACL rules include the bind rule and the traffic_policy:deny rule.
+	// The bind rule allows the caller to restrict what domains, addresses, and labels
+	// the token is allowed to bind. For example, to allow the token to open a tunnel
+	// on example.ngrok.io your ACL would include the rule bind:example.ngrok.io. Bind
 	// rules for domains may specify a leading wildcard to match multiple domains with
 	// a common suffix. For example, you may specify a rule of bind:*.example.com which
 	// will allow x.example.com, y.example.com, *.example.com, etc. Bind rules for
 	// labels may specify a wildcard key and/or value to match multiple labels. For
 	// example, you may specify a rule of bind:*=example which will allow x=example,
-	// y=example, etc. A rule of '*' is equivalent to no acl at all and will explicitly
-	// permit all actions.
+	// y=example, etc. The traffic_policy:deny rule stops the token from setting a
+	// Traffic Policy on its agent endpoints. Without it, an agent can use a Traffic
+	// Policy to forward traffic to any other endpoint in the account. This is true
+	// even when bind rules restrict the endpoints it can create. A rule of '*' permits
+	// all binds. It does not override traffic_policy:deny.
 	ACL []string `json:"acl,omitzero"`
 	// If supplied at credential creation, ownership will be assigned to the specified
 	// User or Bot. Only admins may specify an owner other than themselves. Defaults to
