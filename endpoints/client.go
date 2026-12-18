@@ -25,7 +25,7 @@ func NewClient(cfg *ngrok.ClientConfig) *Client {
 	return &Client{apiClient: api.NewClient(cfg)}
 }
 
-// Create an endpoint, currently available only for cloud endpoints
+// Create an endpoint, currently available only for Cloud Endpoints
 //
 // https://ngrok.com/docs/api-reference/endpoints/create
 func (c *Client) Create(ctx context.Context, arg *ngrok.EndpointCreate) (*ngrok.Endpoint, error) {
@@ -172,7 +172,7 @@ func (c *Client) Get(ctx context.Context, id string) (*ngrok.Endpoint, error) {
 	return &res, nil
 }
 
-// Update an Endpoint by ID, currently available only for cloud endpoints
+// Update an Endpoint by ID, currently available only for Cloud Endpoints
 //
 // https://ngrok.com/docs/api-reference/endpoints/update
 func (c *Client) Update(ctx context.Context, arg *ngrok.EndpointUpdate) (*ngrok.Endpoint, error) {
@@ -198,7 +198,7 @@ func (c *Client) Update(ctx context.Context, arg *ngrok.EndpointUpdate) (*ngrok.
 	return &res, nil
 }
 
-// Delete an Endpoint by ID, currently available only for cloud endpoints
+// Delete an Endpoint by ID, currently available only for Cloud Endpoints
 //
 // https://ngrok.com/docs/api-reference/endpoints/delete
 func (c *Client) Delete(ctx context.Context, id string) error {
