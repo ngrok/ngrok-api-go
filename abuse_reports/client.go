@@ -24,7 +24,7 @@ func NewClient(cfg *ngrok.ClientConfig) *Client {
 	return &Client{apiClient: api.NewClient(cfg)}
 }
 
-// Creates a new abuse report which will be reviewed by our system and abuse
+// Creates a new abuse report which will be reviewed by the ngrok abuse system and
 // response team. This API is only available to authorized accounts. Contact
 // abuse@ngrok.com to request access
 //

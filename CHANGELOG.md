@@ -1,4 +1,7 @@
 <!-- Code generated for API Clients. DO NOT EDIT. -->
+## v9.1.0
+* Docs: recommend [access tokens](https://ngrok.com/docs/iam/access-tokens) over legacy API keys. `NGROK_API_KEY` accepts either.
+
 ## v9.0.0
 ### Breaking Changes
 * The module path is now `github.com/ngrok/ngrok-api-go/v9`. Update your imports accordingly.

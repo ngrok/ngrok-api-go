@@ -15,9 +15,15 @@ Installation is as simple as using `go get`.
 
     go get github.com/ngrok/ngrok-api-go/v9
 
+## Security advisory: eMudhra CA compromise
+
+The private keys of eight eMudhra intermediate CAs that chain to "emSign ECC Root CA - G3" leaked. Build your application with Go 1.26.10, Go 1.27.3, or later. Those releases stop trusting certificates from the compromised CAs.
+
+You do not need to upgrade this library. It embeds no root certificates and uses the TLS configuration of the default `net/http` transport. The Go toolchain you build with decides which certificates your application trusts. If you pass an `http.Client` with your own `RootCAs` through `WithHTTPClient`, remove the emSign ECC Root CA - G3 certificate from that pool.
+
 ## Support
 
-The best place to get support using this library is through the [ngrok Slack Community](https://ngrok.com/slack). If you find any bugs, please contribute by opening a [new GitHub issue](https://github.com/ngrok/ngrok-api-go/issues/new/choose).
+The best place to get support using this library is by opening a [new GitHub issue](https://github.com/ngrok/ngrok-api-go/issues/new/choose). For account or billing questions, contact [ngrok support](https://ngrok.com/support).
 
 ## Documentation
 
@@ -28,6 +34,8 @@ A quickstart guide and a full API reference are included in the [ngrok go API do
 Please consult the [documentation](https://pkg.go.dev/github.com/ngrok/ngrok-api-go/v9) for additional examples.
 
 ### Create an IP Policy that allows traffic from some subnets
+
+Create an [access token](https://ngrok.com/docs/iam/access-tokens) with `ip-policies:write`. Set `NGROK_API_KEY` to the token.
 
 ```go
 package main
