@@ -260,8 +260,10 @@ type PersonalAccessTokenCreate struct {
 	// you can grant.
 	Scopes []string `json:"scopes,omitzero"`
 	// optional rules that limit what this token can reach. bind: rules limit the
-	// endpoints its agent can start. traffic_policy:deny stops its agent from setting
-	// a traffic policy. The acl doesn't limit the API calls the token's scopes allow.
+	// endpoints its agent can start. connect: rules limit the private endpoints it can
+	// dial, for example connect:*.staging.internal. traffic_policy:deny stops its
+	// agent from setting a Traffic Policy. The acl doesn't limit the API calls the
+	// token's scopes allow.
 	ACL []string `json:"acl,omitzero"`
 }
 
@@ -335,6 +337,9 @@ type PersonalAccessTokenUpdate struct {
 	Description *string `json:"description,omitzero"`
 	// replaces the token's scopes. Omit to keep them.
 	Scopes []string `json:"scopes,omitzero"`
+	// replaces the token's acl rules. Omit to keep them. An empty list removes the
+	// acl.
+	ACL []string `json:"acl,omitzero"`
 }
 
 func (x *PersonalAccessTokenUpdate) String() string {
@@ -349,6 +354,7 @@ func (x *PersonalAccessTokenUpdate) GoString() string {
 	fmt.Fprintf(tw, "\tID\t%v\n", x.ID)
 	fmt.Fprintf(tw, "\tDescription\t%v\n", x.Description)
 	fmt.Fprintf(tw, "\tScopes\t%v\n", x.Scopes)
+	fmt.Fprintf(tw, "\tACL\t%v\n", x.ACL)
 	tw.Flush()
 	fmt.Fprintf(&b, "}\n")
 	return b.String()
