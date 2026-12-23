@@ -235,7 +235,7 @@ func (it *iterList) Err() error {
 	return it.err
 }
 
-// Update the description or scopes of an access token by ID.
+// Update the description, scopes, or acl of an access token by ID.
 //
 // https://ngrok.com/docs/api-reference/personalaccesstokens/update
 func (c *Client) Update(ctx context.Context, arg *ngrok.PersonalAccessTokenUpdate) (*ngrok.PersonalAccessToken, error) {
